@@ -16,4 +16,7 @@ public class CreateUserDto
     [RegularExpression(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$")]
     [DataType(DataType.Password)]
     public string Password { get; set; } = string.Empty;
+
+    [Required]
+    public int Age { get; set;}
 }

@@ -26,7 +26,8 @@ public class UsersController : ControllerBase
         {
             Name = payload.Name,
             Email = payload.Email,
-            Password = HashPassword(payload.Password)
+            Password = HashPassword(payload.Password),
+            Age = payload.Age
         };
 
         _context.Users.Add(user);
@@ -60,10 +61,7 @@ public class UsersController : ControllerBase
             Age = user.Age  
         }).FirstOrDefaultAsync(user => user.Id == id);
 
-        if (user == null)
-        {
-            return NotFound();
-        }
+        if (user == null) return NotFound();
 
         return Ok(user);
     }
@@ -73,10 +71,7 @@ public class UsersController : ControllerBase
     {
         var user = await _context.Users.FindAsync(id);
 
-        if (user == null)
-        {
-            return NotFound();
-        }
+        if (user == null) return NotFound();
 
 
         if (payload.Name != null) user.Name = payload.Name;
@@ -91,5 +86,18 @@ public class UsersController : ControllerBase
             Email = user.Email,
             Age = user.Age  
         };
+    }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteUser(int id)
+    {
+        var user = await _context.Users.FindAsync(id);
+
+        if (user == null) return NotFound();
+
+        _context.Users.Remove(user);
+        await _context.SaveChangesAsync();
+
+        return NoContent();
     }
 }
